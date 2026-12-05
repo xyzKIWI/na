@@ -85,7 +85,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-height: 38px;
+    min-height: 44px;
   }
   .back-link:hover { color: #fff; text-decoration: underline; }
   .hero-badges {
@@ -243,7 +243,7 @@
   .qdd-volume { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #qdd-result .qdd-line { margin: 4px 0; font-size: 0.88rem; line-height: 1.55; }
   #qdd-result .qdd-big { font-weight: 800; color: var(--navy); }
-  #qdd-result .qdd-note { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
+  #qdd-result .qdd-note { margin: 6px 0 0; font-size: 0.78rem; color: #475569; }
   .qdd-volume .seg-item,
   .qdd-volume .seg-item span { width: 100%; height: 100%; box-sizing: border-box; }
   @media (max-width: 540px) {
@@ -256,7 +256,7 @@
   .qdd-flow { margin-top: 10px; }
   .qdd-flow svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
   .qdd-flow .fn rect { fill: #fff; stroke: #cbd5e1; stroke-width: 1.2; }
-  .qdd-flow .fn text { font-size: 11px; fill: #64748b; font-weight: 600; text-anchor: middle; }
+  .qdd-flow .fn text { font-size: 12px; fill: #64748b; font-weight: 600; text-anchor: middle; }
   .qdd-flow .fn.on rect { fill: #e0f2fe; stroke: var(--teal); stroke-width: 2; }
   .qdd-flow .fn.on text { fill: var(--navy); font-weight: 800; }
   .qdd-flow .fn.hit rect { fill: var(--navy); stroke: var(--navy); }
@@ -265,7 +265,7 @@
   .qdd-flow .fe { fill: none; stroke: #cbd5e1; stroke-width: 1.2; marker-end: url(#qdd-arrow-off); }
   .qdd-flow .fe.on { stroke: var(--teal); stroke-width: 2.6; marker-end: url(#qdd-arrow-on); }
   .qdd-flow .fe.assumed { stroke: var(--amber); stroke-width: 2.2; stroke-dasharray: 5 4; marker-end: url(#qdd-arrow-assumed); }
-  .qdd-flow .legend { font-size: 10px; fill: #64748b; }
+  .qdd-flow .legend { font-size: 11px; fill: #64748b; }
   .qdd-cats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -364,6 +364,7 @@
     background: var(--red-bg);
   }
   .hts-dose .hts-bolus .hts-line:first-child { margin-top: 0; color: var(--red); }
+  .hts-dose .hts-bolus .hts-note { color: #475569; }
   body.quick-mode .step5-hts { order: 0; }
 
   /* 快速模式：只顯示目前方案的 Bolus 試算卡 */
@@ -383,7 +384,7 @@
     body.quick-mode .sticky-nav .step-links,
     body.quick-mode .sticky-nav .preset-bar { display: none; }
     body.quick-mode .hero-top { margin-bottom: 2px; }
-    body.quick-mode .back-link { min-height: 30px; font-size: 0.82rem; }
+    body.quick-mode .back-link { min-height: 44px; font-size: 0.82rem; }
     body.quick-mode header.hero h1 { font-size: 1.12rem; margin: 0; }
     body.quick-mode .sticky-nav { padding: 6px 0; margin-bottom: 8px; }
     body.quick-mode .mode-switch { width: 100%; }
@@ -396,7 +397,7 @@
     body.quick-mode .segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     body.quick-mode .seg-item span { flex-direction: column; padding: 6px 4px; font-size: 0.76rem; line-height: 1.3; }
     body.quick-mode .seg-item span br { display: none; }
-    body.quick-mode .seg-item span small { font-size: 0.66rem; font-weight: 500; margin-top: 2px; }
+    body.quick-mode .seg-item span small { font-size: 0.75rem; font-weight: 500; margin-top: 2px; }
     body.quick-mode .tracking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.quick-mode .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     body.quick-mode .kpi-card { padding: 8px 9px; }
@@ -411,7 +412,15 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    body.quick-mode .btn-primary { min-height: 38px; padding: 7px 12px; font-size: 0.84rem; }
+    body.quick-mode .btn-primary { min-height: 44px; padding: 7px 12px; font-size: 0.84rem; }
+    body.quick-mode .bottom-actions { gap: 16px; }
+    body.quick-mode #btn-clear-bottom { min-height: 44px; }
+    body.quick-mode { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  }
+  /* 極窄手機（如 iPhone SE 初代）：摘要放寬到 3 行，3% NaCl 幫浦速率不被省略號截掉 */
+  @media (max-width: 360px) {
+    body.quick-mode .live-status { -webkit-line-clamp: 3; }
+    body.quick-mode { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
   }
   .link-btn {
     border: 0;
@@ -576,6 +585,12 @@
     cursor: pointer;
     transition: 0.15s;
   }
+  .seg-item input:focus-visible + span {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+  /* 淺藍／淺紅底上的說明小字：用較深的灰，對比 ≥ 4.5:1 */
+  .seg-item span small { color: #475569; }
   .seg-item input:checked + span {
     border-color: var(--teal);
     background: var(--teal-l);
@@ -706,7 +721,7 @@
     font-variant-numeric: tabular-nums;
   }
   .kpi-card .kpi-sub {
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     color: var(--body);
     margin-top: 2px;
   }
@@ -1073,7 +1088,7 @@
             <option value="female">女性 (Female)</option>
           </select>
           <div class="input-wrap">
-            <input id="age-years" type="number" min="18" max="115" step="1" inputmode="numeric" value="55" placeholder="年齡" autocomplete="off">
+            <input id="age-years" type="number" min="18" max="115" step="1" inputmode="numeric" value="55" placeholder="年齡" autocomplete="off" aria-label="年齡（歲）">
             <span class="unit">歲</span>
           </div>
         </div>
@@ -3053,8 +3068,12 @@
     onAnyInputChanged();
   }
 
-  $("btn-clear-top").addEventListener("click", clearAllInputs);
-  $("btn-clear-bottom").addEventListener("click", clearAllInputs);
+  // 清除前先確認，避免忙亂中誤觸；確認後的清除內容與原本完全相同
+  const confirmClear = () => {
+    if (window.confirm("確定清除所有輸入、回到預設值？")) clearAllInputs();
+  };
+  $("btn-clear-top").addEventListener("click", confirmClear);
+  $("btn-clear-bottom").addEventListener("click", confirmClear);
 
   $("btn-reset-mix").addEventListener("click", () => {
     document.querySelector('input[name="mix-mode"][value="mode_a_ampoules"]').checked = true;
